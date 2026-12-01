@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Chunk It</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="chunker.html">1 · Chunker</a>
+        <a href="timeline.html" aria-current="page">2 · Timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Timeline Planner</h1>
+    <p class="lead">Spreads your chunks evenly from today to the due date, so the work never piles up into one all-nighter. Finish a chunk and the plan updates itself.</p>
+
+    <section class="card no-print">
+      <div class="grid">
+        <div>
+          <label for="projectSel">Assignment</label>
+          <select id="projectSel"></select>
+        </div>
+        <div>
+          <label for="sStart">Start working on</label>
+          <input id="sStart" type="date">
+        </div>
+        <div>
+          <label for="sHours">Most hours per day</label>
+          <input id="sHours" type="number" min="0.25" max="12" step="0.25">
+        </div>
+        <div>
+          <label for="sMax">Longest sitting (min)</label>
+          <input id="sMax" type="number" min="10" max="120" step="5">
+        </div>
+        <div>
+          <label for="sBuffer">Finish this many days early</label>
+          <input id="sBuffer" type="number" min="0" max="14" step="1">
+        </div>
+        <div>
+          <label for="sTime">Usual start time</label>
+          <input id="sTime" type="time">
+        </div>
+        <div style="align-self:end">
+          <label class="check"><input id="sWeekends" type="checkbox"> Work on weekends</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="stats" id="stats"></div>
+      <div id="notices"></div>
+      <div class="row no-print" style="margin-top:8px">
+        <button id="icsBtn">Add to my calendar (.ics)</button>
+        <button class="ghost" onclick="window.print()">Print timeline</button>
+        <a class="btn ghost" href="chunker.html">Edit chunks</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="planTitle">Plan</h2>
+      <div id="days"></div>
+    </section>
+  </main>
+
+  <dialog id="timer">
+    <p class="lead" style="margin:0">Focus chunk</p>
+    <h2 id="tTitle" style="margin:4px 0 0"></h2>
+    <div class="clock" id="tClock">00:00</div>
+    <p class="lead" id="tTip" style="text-align:center">Don't think about the whole project. Just this chunk.</p>
+    <div class="row" style="justify-content:center">
+      <button id="tStart">Start</button>
+      <button id="tDone" class="ghost">I finished it ✓</button>
+      <button id="tClose" class="ghost">Close</button>
+    </div>
+  </dialog>
+
+  <footer class="site">Saved automatically in this browser. BMIS 235 · Project 4</footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/timeline.js"></script>
+</body>
+</html>

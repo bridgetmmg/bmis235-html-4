@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment Chunker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Chunk It</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="chunker.html" aria-current="page">1 · Chunker</a>
+        <a href="timeline.html">2 · Timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Assignment Chunker</h1>
+    <p class="lead">Turn one scary "4+ hour" assignment into small chunks you can finish in one sitting. Any chunk bigger than your limit turns red so you can split it.</p>
+
+    <section class="card no-print">
+      <div class="grid">
+        <div>
+          <label for="projectSel">Assignment</label>
+          <select id="projectSel"></select>
+        </div>
+        <div>
+          <label for="templateSel">Start a new one from</label>
+          <select id="templateSel"></select>
+        </div>
+        <div style="align-self:end" class="row">
+          <button id="newBtn">+ New</button>
+          <button id="delBtn" class="danger">Delete</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label for="pName">Assignment name</label>
+          <input id="pName">
+        </div>
+        <div>
+          <label for="pDue">Due date</label>
+          <input id="pDue" type="date">
+        </div>
+        <div>
+          <label for="pDueTime">Due time</label>
+          <input id="pDueTime" type="time">
+        </div>
+        <div>
+          <label for="pMax">Biggest chunk allowed (min)</label>
+          <input id="pMax" type="number" min="10" max="120" step="5">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="stats" id="stats"></div>
+      <div class="bar" style="margin-top:12px"><span id="progressBar" style="width:0"></span></div>
+      <div id="bigNotice"></div>
+    </section>
+
+    <section class="card no-print">
+      <h2>Break down a big task</h2>
+      <p class="lead">Know a piece will take a while? Type it and your guess. It becomes equal chunks no bigger than your limit.</p>
+      <form id="bigForm" class="grid">
+        <div style="grid-column: span 2">
+          <label for="bTitle">Task</label>
+          <input id="bTitle" placeholder="e.g. Write the PESTEL-D section" required>
+        </div>
+        <div>
+          <label for="bPhase">Section / phase</label>
+          <input id="bPhase" placeholder="e.g. Ch. I · Context">
+        </div>
+        <div>
+          <label for="bHours">Total time guess (hours)</label>
+          <input id="bHours" type="number" min="0.25" step="0.25" value="2" required>
+        </div>
+        <div style="align-self:end"><button type="submit">Chunk it</button></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Chunks</h2>
+        <div class="row no-print">
+          <button class="ghost small" id="addBtn">+ Add one chunk</button>
+          <button class="ghost small" id="splitAllBtn">Split every red chunk</button>
+          <button class="ghost small" onclick="window.print()">Print checklist</button>
+        </div>
+      </div>
+      <div id="tasks"></div>
+      <p class="no-print" style="margin-top:18px"><a class="btn" href="timeline.html">Next: turn these into a timeline →</a></p>
+    </section>
+
+    <section class="card no-print">
+      <h2>Share with your group</h2>
+      <p class="lead">Download this assignment as a file, send it to a groupmate, and they can import it into their own copy.</p>
+      <div class="row">
+        <button class="ghost" id="exportBtn">Download file</button>
+        <label class="btn ghost" style="margin:0">Import file<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">Saved automatically in this browser. BMIS 235 · Project 4</footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/chunker.js"></script>
+</body>
+</html>
