@@ -22,6 +22,35 @@
     <h1>Assignment Chunker</h1>
     <p class="lead">Turn one scary "4+ hour" assignment into small chunks you can finish in one sitting. Any chunk bigger than your limit turns red so you can split it.</p>
 
+    <section class="card no-print" id="uploadCard">
+      <h2>Start from your instructions</h2>
+      <p class="lead">Upload the assignment instructions (PDF, Word, or text) or paste them below. The Chunker finds the due date, each part you have to write, and the rubric points, then builds a plan for that project. Your file stays on your computer. Nothing gets uploaded.</p>
+      <label class="drop" id="drop">
+        <input id="instrFile" type="file" accept=".pdf,.docx,.txt,.md,application/pdf,text/plain">
+        <span><strong>Choose a file</strong> or drag it here<br><small>PDF, Word (.docx), or .txt</small></span>
+      </label>
+      <details style="margin-top:10px">
+        <summary>Or paste the instructions text</summary>
+        <textarea id="instrText" rows="6" placeholder="Paste the assignment instructions here…" style="margin-top:8px"></textarea>
+        <button id="readPasted" class="ghost" style="margin-top:8px">Read pasted text</button>
+      </details>
+      <div id="parseStatus"></div>
+      <div id="preview" hidden>
+        <h3>Here's what I found. Check it before you build.</h3>
+        <div class="grid">
+          <div><label for="fName">Assignment name</label><input id="fName"></div>
+          <div><label for="fDue">Due date</label><input id="fDue" type="date"></div>
+          <div><label for="fTime">Due time</label><input id="fTime" type="time"></div>
+        </div>
+        <div id="foundNotes"></div>
+        <div id="foundList" class="found-list"></div>
+        <div class="row" style="margin-top:12px">
+          <button id="buildBtn">Build my plan</button>
+          <button id="cancelBtn" class="ghost">Cancel</button>
+        </div>
+      </div>
+    </section>
+
     <section class="card no-print">
       <div class="grid">
         <div>
@@ -112,6 +141,8 @@
   <footer class="site">Saved automatically in this browser. BMIS 235 · Project 4</footer>
 
   <script src="js/store.js"></script>
+  <script src="js/parser.js"></script>
   <script src="js/chunker.js"></script>
+  <script src="js/upload.js"></script>
 </body>
 </html>
