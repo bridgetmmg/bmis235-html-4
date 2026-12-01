@@ -1,1 +1,18 @@
-# bmis235-html-4
+# bmis235-html-4 · Chunk It
+
+Two tools for one problem: I put off any assignment I think will take more than 4 hours.
+
+| Page | What it does |
+|---|---|
+| `index.html` | Home page: problem statement, links to the tools, "Did it work?" |
+| `chunker.html` | **Assignment Chunker.** Breaks an assignment into chunks (45 min max by default) and flags any chunk that's too big. Comes loaded with the MKTG310 Marketing Plan, mapped to the rubric (10.0 points). Also has research paper, presentation, and blank templates. |
+| `timeline.html` | **Timeline Planner.** Spreads the remaining chunks evenly between today and the due date, shows today's goal, has a focus timer, and exports to a calendar (.ics). |
+
+Data is saved in the browser (localStorage). Use **Download file / Import file** in the Chunker to share an assignment with group members.
+
+## Deploy on Cloudflare Pages
+
+1. Go to dash.cloudflare.com, then **Workers & Pages → Create → Pages → Connect to Git**.
+2. Pick the `bmis235-html-4` repo.
+3. Set **Framework preset:** None, leave **Build command** empty, and set **Build output directory** to `/`.
+4. Click **Save and Deploy**. Your link will be `https://bmis235-html-4.pages.dev` (or something close to it).
